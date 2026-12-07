@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from .__ilshift__ import __ilshift__
 from ._adaptive_avg_pool3d_backward import (
     _adaptive_avg_pool3d_backward,
     adaptive_avg_pool3d_backward_grad_input,
@@ -34,7 +35,9 @@ from .acos_ import acos_
 from .acosh import acosh
 from .acosh_ import acosh_
 from .adaptive_avg_pool2d import adaptive_avg_pool2d
+from .adaptive_avg_pool3d_out import adaptive_avg_pool3d_out
 from .adaptive_max_pool3d import adaptive_max_pool3d
+from .add_relu_ import add_relu_
 from .addmm import addmm, addmm_dtype, addmm_dtype_out, addmm_out
 from .affine_grid_generator import affine_grid_generator
 from .all import all, all_dim, all_dims
@@ -57,6 +60,7 @@ from .arctanh_out import arctanh_out
 from .argmax import argmax
 from .argmin import argmin
 from .argsort import argsort
+from .as_strided_scatter import as_strided_scatter
 from .asin import asin
 from .asin_ import asin_
 from .atan2_ import atan2_
@@ -71,6 +75,7 @@ from .attention import (
     scaled_dot_product_attention_forward,
 )
 from .baddbmm import baddbmm
+from .batch_norm_backward_elemt import batch_norm_backward_elemt
 from .bilinear import bilinear
 from .binary_cross_entropy_with_logits import binary_cross_entropy_with_logits
 from .bitwise_xor import (
@@ -98,6 +103,7 @@ from .concatenate import concatenate
 from .conv_tbc import conv_tbc, conv_tbc_out
 from .convolution_backward import convolution_backward, convolution_backward_out
 from .copy import copy, copy_
+from .corrcoef import corrcoef
 from .cosh_ import cosh_
 from .cosine_embedding_loss import cosine_embedding_loss
 from .count_nonzero import count_nonzero
@@ -114,6 +120,7 @@ from .deg2rad_out import deg2rad_out
 from .diag import diag
 from .diag_embed import diag_embed
 from .diagonal import diagonal_backward
+from .diagonal_scatter import diagonal_scatter
 from .diff import diff
 from .dist import dist
 from .divide import divide
@@ -140,6 +147,7 @@ from .feature_dropout import feature_dropout
 from .fft_ifftshift import fft_ifftshift
 from .fill import fill_scalar, fill_scalar_, fill_tensor, fill_tensor_
 from .fill_diagonal_ import fill_diagonal_
+from .fill_scalar_out import fill_scalar_out
 from .fix import fix
 from .flash_api import mha_fwd, mha_varlan_fwd, mha_varlan_fwd_opt
 from .flash_attention_backward import flash_attention_backward
@@ -159,6 +167,7 @@ from .foreach_addcmul_scalar import (
     foreach_addcmul_scalar_list_,
 )
 from .foreach_addcmul_scalar_ import foreach_addcmul_scalar_
+from .foreach_asin_ import foreach_asin_
 from .foreach_atan_ import foreach_atan_
 from .foreach_ceil import foreach_ceil
 from .foreach_clamp_max_scalar_list_ import foreach_clamp_max_scalar_list_
@@ -172,9 +181,12 @@ from .foreach_div_scalar import foreach_div_scalar
 from .foreach_div_scalar_ import foreach_div_scalar_
 from .foreach_div_scalar_list import foreach_div_scalar_list
 from .foreach_div_scalar_list_ import foreach_div_scalar_list_
+from .foreach_div_tensor import foreach_div_tensor
 from .foreach_div_tensor_ import foreach_div_tensor_
 from .foreach_erf_ import foreach_erf_
+from .foreach_exp import foreach_exp
 from .foreach_exp_ import foreach_exp_
+from .foreach_expm1 import foreach_expm1
 from .foreach_expm1_ import foreach_expm1_
 from .foreach_floor_ import foreach_floor_
 from .foreach_lerp import (
@@ -196,6 +208,11 @@ from .foreach_mul_tensor_ import foreach_mul_tensor_
 from .foreach_neg_ import foreach_neg_
 from .foreach_pow_list import foreach_pow_list
 from .foreach_pow_list_ import foreach_pow_list_
+from .foreach_pow_scalar import (
+    foreach_pow_scalar,
+    foreach_pow_scalar_and_tensor,
+    foreach_pow_scalar_list,
+)
 from .foreach_pow_scalar_ import foreach_pow_scalar_
 from .foreach_pow_scalar_list_ import foreach_pow_scalar_list_
 from .foreach_reciprocal_ import foreach_reciprocal_
@@ -277,6 +294,7 @@ from .leaky_relu_out import leaky_relu_out
 from .less_ import less_
 from .less_equal import less_equal
 from .less_equal_ import less_equal_
+from .linalg_cholesky import linalg_cholesky
 from .linalg_cross import linalg_cross, linalg_cross_out
 from .linalg_det import linalg_det, linalg_det_out
 from .linalg_lstsq import linalg_lstsq
@@ -351,6 +369,7 @@ from .ne_ import ne_
 from .negative import negative
 from .nested_view_from_jagged_copy import nested_view_from_jagged_copy
 from .new_ones import new_ones
+from .nll_loss2d import nll_loss2d
 from .nonzero import nonzero
 from .nonzero_numpy import nonzero_numpy
 from .nonzero_static import nonzero_static, nonzero_static_out
@@ -451,6 +470,7 @@ from .unsafe_index import unsafe_index
 from .unsafe_index_put import unsafe_index_put
 from .unsafe_masked_index import unsafe_masked_index
 from .upsample_bicubic2d_aa import _upsample_bicubic2d_aa
+from .upsample_bicubic2d_aa_backward import _upsample_bicubic2d_aa_backward
 from .upsample_bilinear2d import upsample_bilinear2d
 from .upsample_linear1d_backward import upsample_linear1d_backward
 from .upsample_nearest2d import upsample_nearest2d
@@ -475,6 +495,7 @@ from .zeros import zero_, zeros
 from .zeros_like import zeros_like
 
 __all__ = [
+    "__ilshift__",
     "_adaptive_avg_pool3d_backward",
     "_add_relu",
     "_conj_copy",
@@ -497,6 +518,7 @@ __all__ = [
     "_trilinear_out",
     "_unique2",
     "_upsample_bicubic2d_aa",
+    "_upsample_bicubic2d_aa_backward",
     "_upsample_nearest_exact3d_backward",
     "absolute_",
     "acos_",
@@ -504,7 +526,9 @@ __all__ = [
     "acosh_",
     "adaptive_avg_pool2d",
     "adaptive_avg_pool3d_backward_grad_input",
+    "adaptive_avg_pool3d_out",
     "adaptive_max_pool3d",
+    "add_relu_",
     "addmm",
     "addmm_dtype",
     "addmm_dtype_out",
@@ -535,10 +559,12 @@ __all__ = [
     "argmax",
     "argmin",
     "argsort",
+    "as_strided_scatter",
     "asin",
     "asin_",
     "atan2_",
     "baddbmm",
+    "batch_norm_backward_elemt",
     "bilinear",
     "binary_cross_entropy_with_logits",
     "bitwise_xor_scalar",
@@ -568,6 +594,7 @@ __all__ = [
     "convolution_backward_out",
     "copy",
     "copy_",
+    "corrcoef",
     "cosh_",
     "cosine_embedding_loss",
     "count_nonzero",
@@ -584,6 +611,7 @@ __all__ = [
     "diag",
     "diag_embed",
     "diagonal_backward",
+    "diagonal_scatter",
     "diff",
     "dist",
     "divide",
@@ -607,6 +635,7 @@ __all__ = [
     "fill_diagonal_",
     "fill_scalar",
     "fill_scalar_",
+    "fill_scalar_out",
     "fill_tensor",
     "fill_tensor_",
     "fix",
@@ -629,6 +658,7 @@ __all__ = [
     "foreach_addcmul_scalar_",
     "foreach_addcmul_scalar_list",
     "foreach_addcmul_scalar_list_",
+    "foreach_asin_",
     "foreach_atan_",
     "foreach_ceil",
     "foreach_clamp_max_scalar_list_",
@@ -642,9 +672,12 @@ __all__ = [
     "foreach_div_scalar_",
     "foreach_div_scalar_list",
     "foreach_div_scalar_list_",
+    "foreach_div_tensor",
     "foreach_div_tensor_",
     "foreach_erf_",
+    "foreach_exp",
     "foreach_exp_",
+    "foreach_expm1",
     "foreach_expm1_",
     "foreach_floor_",
     "foreach_lerp_list",
@@ -664,7 +697,10 @@ __all__ = [
     "foreach_neg_",
     "foreach_pow_list",
     "foreach_pow_list_",
+    "foreach_pow_scalar",
     "foreach_pow_scalar_",
+    "foreach_pow_scalar_and_tensor",
+    "foreach_pow_scalar_list",
     "foreach_pow_scalar_list_",
     "foreach_reciprocal_",
     "foreach_round",
@@ -758,6 +794,7 @@ __all__ = [
     "less_",
     "less_equal",
     "less_equal_",
+    "linalg_cholesky",
     "linalg_cross",
     "linalg_cross_out",
     "linalg_det",
@@ -855,6 +892,7 @@ __all__ = [
     "negative",
     "nested_view_from_jagged_copy",
     "new_ones",
+    "nll_loss2d",
     "nonzero",
     "nonzero_numpy",
     "nonzero_static",
